@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+build/
+
+# Secrets & local admin tools (do not commit)
+secrets.cfg
+admin.py
+admin_gui.py
+server_reset.py
+GODOT_SPEC.md
+
+# Generated / cache files
+extension_api.json
+__pycache__/
+*.pyc

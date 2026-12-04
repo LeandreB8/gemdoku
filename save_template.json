@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "data": {
+    "account_id": "",
+    "username": "",
+    "secret_id": "",
+    "secret_hash": "",
+    "current_level": 1,
+    "max_level_reached": 1,
+    "total_levels_cleared": 0,
+    "daily_tools": 0,
+    "daily_crowns": 0,
+    "tools_inventory": {
+      "gem": 3,
+      "hint": 5,
+      "cross": 5
+    },
+    "last_reset_period": "",
+    "last_crowned_period": "",
+    "last_save_timestamp": 0.0,
+    "streak_count": 0,
+    "last_streak_period": "",
+    "custom_color": "cyan",
+    "pending_cloud_sync": false,
+    "music_enabled": true,
+    "sfx_enabled": true,
+    "vibrations_enabled": true,
+    "online_cache": [],
+    "accounts": {}
+  },
+  "signature": ""
+}

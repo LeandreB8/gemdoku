@@ -1,0 +1,177 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/pickaxe.png" id="2_pickaxe"]
+[ext_resource type="Texture2D" path="res://assets/gear.png" id="3_gear"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+content_margin_left = 20.0
+content_margin_top = 60.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.098, 0.098, 0.137, 1)
+border_width_bottom = 2
+border_color = Color(0.157, 0.157, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.137, 0.137, 0.188, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.26, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score_badge"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.14, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.52, 0.18, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[node name="HUD" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 190)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 190.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+script = ExtResource("1_hud")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="AccountBtn" type="Button" parent="VBox/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Connexion"
+
+[node name="Spacer" type="Control" parent="VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsBtn" type="Button" parent="VBox/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+icon = ExtResource("3_gear")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MiddleRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="VBox/MiddleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.96, 0.97, 0.99, 1)
+theme_override_font_sizes/font_size = 36
+text = "Niveau 1"
+
+[node name="DailyScoreCard" type="PanelContainer" parent="VBox/MiddleRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_score_badge")
+
+[node name="ScoreHBox" type="HBoxContainer" parent="VBox/MiddleRow/DailyScoreCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ScoreIcon" type="TextureRect" parent="VBox/MiddleRow/DailyScoreCard/ScoreHBox"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_pickaxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreTitle" type="Label" parent="VBox/MiddleRow/DailyScoreCard/ScoreHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "Score du jour : "
+
+[node name="ToolsLabel" type="Label" parent="VBox/MiddleRow/DailyScoreCard/ScoreHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="BottomRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LivesTitle" type="Label" parent="VBox/BottomRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.7, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 24
+text = "VIES :"
+
+[node name="LivesBox" type="HBoxContainer" parent="VBox/BottomRow"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Pickaxe1" type="TextureRect" parent="VBox/BottomRow/LivesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+pivot_offset = Vector2(24, 24)
+texture = ExtResource("2_pickaxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pickaxe2" type="TextureRect" parent="VBox/BottomRow/LivesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+pivot_offset = Vector2(24, 24)
+texture = ExtResource("2_pickaxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pickaxe3" type="TextureRect" parent="VBox/BottomRow/LivesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+pivot_offset = Vector2(24, 24)
+texture = ExtResource("2_pickaxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3

@@ -1,0 +1,170 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/RulesBanner.tscn" id="7_rules_banner"]
+[ext_resource type="PackedScene" path="res://scenes/Board.tscn" id="3_board"]
+[ext_resource type="PackedScene" path="res://scenes/AidesToolbar.tscn" id="4_aides"]
+[ext_resource type="PackedScene" path="res://scenes/SettingsModal.tscn" id="5_settings"]
+[ext_resource type="PackedScene" path="res://scenes/EndModal.tscn" id="6_end"]
+[ext_resource type="PackedScene" path="res://scenes/RulesModal.tscn" id="8_rules_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ResetModal.tscn" id="9_reset_modal"]
+[ext_resource type="PackedScene" path="res://scenes/TutorialGuide.tscn" id="10_tutorial_guide"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.12, 0.18, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.275, 0.843, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.071, 0.071, 0.094, 1)
+
+[node name="LayoutContainer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="LayoutVBox" type="VBoxContainer" parent="LayoutContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HUD" parent="LayoutContainer/LayoutVBox" instance=ExtResource("2_hud")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RulesBanner" parent="LayoutContainer/LayoutVBox" instance=ExtResource("7_rules_banner")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TutorialGuide" parent="LayoutContainer/LayoutVBox" instance=ExtResource("10_tutorial_guide")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="BoardArea" type="Control" parent="LayoutContainer/LayoutVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Board" parent="LayoutContainer/LayoutVBox/BoardArea" instance=ExtResource("3_board")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="AidesToolbar" parent="LayoutContainer/LayoutVBox" instance=ExtResource("4_aides")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LoadingIndicator" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="LoadingIndicator"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.07, 0.09, 0.6)
+
+[node name="LoadingLbl" type="Label" parent="LoadingIndicator"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -30.0
+offset_right = 160.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Génération..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 200.0
+offset_right = 300.0
+offset_bottom = 270.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="ToastLbl" type="Label" parent="ToastPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 24
+text = "Notification"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SettingsModal" parent="." instance=ExtResource("5_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="EndModal" parent="." instance=ExtResource("6_end")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="RulesModal" parent="." instance=ExtResource("8_rules_modal")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ResetModal" parent="." instance=ExtResource("9_reset_modal")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+

@@ -1,0 +1,750 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/SettingsModal.gd" id="1_settings"]
+[ext_resource type="Texture2D" path="res://assets/gem.png" id="2_gem"]
+[ext_resource type="PackedScene" path="res://scenes/PlayerProfileModal.tscn" id="3_profile_modal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_bg"]
+bg_color = Color(0.098, 0.098, 0.137, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.2, 0.28, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.125, 0.125, 0.176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_action"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18, 0.45, 0.75, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_danger"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.72, 0.18, 0.24, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.18, 0.2, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.35, 0.48, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="SettingsModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.06, 0.8)
+
+[node name="ModalPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(680, 1060)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -530.0
+offset_right = 340.0
+offset_bottom = 530.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_bg")
+
+[node name="Margin" type="MarginContainer" parent="ModalPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="ModalPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderHBox" type="HBoxContainer" parent="ModalPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TitleLbl" type="Label" parent="ModalPanel/Margin/VBox/HeaderHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.933, 0.961, 1)
+theme_override_font_sizes/font_size = 32
+text = "PARAMÈTRES"
+
+[node name="Spacer" type="Control" parent="ModalPanel/Margin/VBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="ModalPanel/Margin/VBox/HeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "✕"
+
+[node name="TabsHBox" type="HBoxContainer" parent="ModalPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TabAccountBtn" type="Button" parent="ModalPanel/Margin/VBox/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "👤 Mon Profil"
+
+[node name="TabLeaderboardBtn" type="Button" parent="ModalPanel/Margin/VBox/TabsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "🏆 Classement"
+
+[node name="ContentContainer" type="Control" parent="ModalPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AccountPanel" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="AccountCard" type="PanelContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxAcc" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GuestSection" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GuestModeTabs" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnModeLogin" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/GuestModeTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Se connecter"
+
+[node name="BtnModeCreate" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/GuestModeTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Créer un compte"
+
+[node name="LoginBox" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LoginRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LoginSecretInput" type="LineEdit" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox/LoginRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Identifiant secret..."
+max_length = 20
+secret = true
+
+[node name="EyeLoginBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox/LoginRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "👁️"
+
+[node name="DoLoginBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox/LoginRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Connexion"
+
+[node name="LoginHelpRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox"]
+layout_mode = 2
+
+[node name="LoginTipLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox/LoginHelpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "💡 Ancien compte : saisissez votre pseudo !"
+
+[node name="ForgotSecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/LoginBox/LoginHelpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "❓ Identifiant oublié ?"
+flat = true
+
+[node name="CreateBox" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreateNameRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreateNameInput" type="LineEdit" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox/CreateNameRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Nom public (ex: Alex)..."
+max_length = 14
+
+[node name="CreateSecretRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreateSecretInput" type="LineEdit" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox/CreateSecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Secret (garder privé)..."
+max_length = 20
+secret = true
+
+[node name="EyeCreateBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox/CreateSecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "👁️"
+
+[node name="AutoSecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox/CreateSecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Auto 🎲"
+
+[node name="DoCreateBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/CreateBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Créer le compte"
+
+[node name="SavedAccountsBox" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SavedAccountsTitle" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/SavedAccountsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+text = "Comptes enregistrés sur cet appareil :"
+
+[node name="SavedAccountsList" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection/SavedAccountsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LoginStatusLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/GuestSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+
+[node name="UserSection" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UserRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CurrentUserLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/UserRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "👤 Joueur"
+
+[node name="EditNameBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/UserRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Modifier Nom ✏️"
+
+[node name="EditNameBox" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EditNameInput" type="LineEdit" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditNameBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Nouveau pseudo..."
+max_length = 14
+
+[node name="SaveNameBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditNameBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Valider ✓"
+
+[node name="CancelNameBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditNameBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Annuler ✕"
+
+[node name="SecretRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SecretTagLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/SecretRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "Identifiant :"
+
+[node name="SecretValLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/SecretRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "••••••••"
+
+[node name="EyeProfileBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/SecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "👁️"
+
+[node name="CopySecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/SecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Copier 📋"
+
+[node name="EditSecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/SecretRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Modifier ✏️"
+
+[node name="EditSecretBox" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EditSecretInput" type="LineEdit" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditSecretBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Nouvel identifiant secret..."
+max_length = 20
+
+[node name="SaveSecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditSecretBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Valider ✓"
+
+[node name="CancelSecretBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/EditSecretBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Annuler ✕"
+
+[node name="StatsLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 22
+text = "Niveau : 1  •  0 👑  •  0 ⛏️"
+
+[node name="ColorSection" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ColorTitleLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/ColorSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Couleur du pseudo :"
+
+[node name="ColorButtonsRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/ColorSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UserActionRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LogoutBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/UserActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Se déconnecter"
+
+[node name="DeleteAccountBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/UserActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_danger")
+text = "Supprimer compte"
+
+[node name="DeleteConfirmBox" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DeleteWarnLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/DeleteConfirmBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚠️ Supprimer définitivement ce compte localement et sur le Cloud ?"
+horizontal_alignment = 1
+
+[node name="DeleteBtnsRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/DeleteConfirmBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ConfirmDeleteBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/DeleteConfirmBox/DeleteBtnsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_danger")
+text = "OUI, SUPPRIMER"
+
+[node name="CancelDeleteBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection/DeleteConfirmBox/DeleteBtnsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "ANNULER"
+
+[node name="UserStatusLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AccountCard/VBoxAcc/UserSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 2
+
+[node name="InventoryCard" type="PanelContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxInv" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InvTitle" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 24
+text = "Inventaire des aides"
+
+[node name="HBoxInv" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv"]
+layout_mode = 2
+alignment = 1
+
+[node name="GemCol" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="GemIcon" type="TextureRect" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/GemCol"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InvGemLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/GemCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "3"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/GemCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Gemmes"
+horizontal_alignment = 1
+
+[node name="TipCol" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TipIcon" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/TipCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "💡"
+horizontal_alignment = 1
+
+[node name="InvHintLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/TipCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 26
+text = "5"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/TipCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Indices"
+horizontal_alignment = 1
+
+[node name="CrossCol" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="CrossIcon" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/CrossCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "❌"
+horizontal_alignment = 1
+
+[node name="InvCrossLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/CrossCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.933, 0.961, 1)
+theme_override_font_sizes/font_size = 26
+text = "5"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/InventoryCard/VBoxInv/HBoxInv/CrossCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Croix"
+horizontal_alignment = 1
+
+[node name="AudioCard" type="PanelContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxAudio" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AudioCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioTitle" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AudioCard/VBoxAudio"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 24
+text = "Audio"
+
+[node name="SfxCheck" type="CheckButton" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AudioCard/VBoxAudio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+button_pressed = true
+text = "Effets sonores"
+
+[node name="MusicCheck" type="CheckButton" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AudioCard/VBoxAudio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+button_pressed = true
+text = "Musique"
+
+[node name="VibrationCheck" type="CheckButton" parent="ModalPanel/Margin/VBox/ContentContainer/AccountPanel/AudioCard/VBoxAudio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+button_pressed = true
+text = "Vibrations haptiques"
+
+[node name="LeaderboardPanel" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="SortRow" type="HBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SortLevelBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel/SortRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Niveau"
+
+[node name="SortCrownsBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel/SortRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Couronnes 👑"
+
+[node name="SortToolsBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel/SortRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Outils ⛏️"
+
+[node name="RefreshBtn" type="Button" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel/SortRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "🔄"
+
+[node name="ScrollList" type="ScrollContainer" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LeaderboardList" type="VBoxContainer" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel/ScrollList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CountdownLbl" type="Label" parent="ModalPanel/Margin/VBox/ContentContainer/LeaderboardPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 22
+text = "Reset 10h00 dans --h --m"
+horizontal_alignment = 1
+
+[node name="PlayerProfileModal" parent="." instance=ExtResource("3_profile_modal")]
+unique_name_in_owner = true
+visible = false
+

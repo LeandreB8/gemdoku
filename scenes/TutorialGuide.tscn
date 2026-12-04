@@ -1,0 +1,307 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/TutorialGuide.gd" id="1_guide"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.1, 0.16, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.275, 0.843, 1, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2, 0.12, 0.14, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.3, 0.4, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.098, 0.098, 0.137, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.275, 0.843, 1, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_summary_card"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.125, 0.125, 0.176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_play"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.62, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.85, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_replay"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.15, 0.18, 0.26, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.35, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="TutorialGuide" type="Control"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 110.0
+grow_horizontal = 2
+script = ExtResource("1_guide")
+
+[node name="BannerPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="VBox" type="VBoxContainer" parent="BannerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="HeaderHBox" type="HBoxContainer" parent="BannerPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepBadge" type="Label" parent="BannerPanel/VBox/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.804, 0.235, 1)
+theme_override_font_sizes/font_size = 17
+text = "Étape 1 / 5"
+
+[node name="VSeparator" type="VSeparator" parent="BannerPanel/VBox/HeaderHBox"]
+layout_mode = 2
+
+[node name="StepTitle" type="Label" parent="BannerPanel/VBox/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "1. 💎 Poser une gemme"
+text_overrun_behavior = 3
+
+[node name="QuitBtn" type="Button" parent="BannerPanel/VBox/HeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_quit")
+text = "✕ Quitter"
+
+[node name="StepDesc" type="Label" parent="BannerPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+text = "👉 Double-cliquez sur la case en surbrillance pour poser votre 1ère gemme !"
+autowrap_mode = 2
+
+[node name="DotsContainer" type="HBoxContainer" parent="BannerPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Dot1" type="ColorRect" parent="BannerPanel/VBox/DotsContainer"]
+custom_minimum_size = Vector2(24, 6)
+layout_mode = 2
+color = Color(0.275, 0.843, 1, 1)
+
+[node name="Dot2" type="ColorRect" parent="BannerPanel/VBox/DotsContainer"]
+custom_minimum_size = Vector2(24, 6)
+layout_mode = 2
+color = Color(0.25, 0.25, 0.35, 1)
+
+[node name="Dot3" type="ColorRect" parent="BannerPanel/VBox/DotsContainer"]
+custom_minimum_size = Vector2(24, 6)
+layout_mode = 2
+color = Color(0.25, 0.25, 0.35, 1)
+
+[node name="Dot4" type="ColorRect" parent="BannerPanel/VBox/DotsContainer"]
+custom_minimum_size = Vector2(24, 6)
+layout_mode = 2
+color = Color(0.25, 0.25, 0.35, 1)
+
+[node name="Dot5" type="ColorRect" parent="BannerPanel/VBox/DotsContainer"]
+custom_minimum_size = Vector2(24, 6)
+layout_mode = 2
+color = Color(0.25, 0.25, 0.35, 1)
+
+[node name="VictoryModal" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+top_level = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="VictoryModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.92)
+
+[node name="ConfettiParticles" type="CPUParticles2D" parent="VictoryModal"]
+unique_name_in_owner = true
+position = Vector2(360, 200)
+emitting = false
+amount = 80
+one_shot = true
+
+[node name="ModalPanel" type="PanelContainer" parent="VictoryModal"]
+custom_minimum_size = Vector2(580, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -250.0
+offset_right = 290.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_panel")
+
+[node name="VBox" type="VBoxContainer" parent="VictoryModal/ModalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="VictoryModal/ModalPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.294, 0.902, 0.549, 1)
+theme_override_font_sizes/font_size = 28
+text = "🎉 TUTORIEL RÉUSSI !"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="VictoryModal/ModalPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
+theme_override_font_sizes/font_size = 17
+text = "Bravo ! Vous avez maîtrisé toutes les règles de Gemdoku :"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryCard" type="PanelContainer" parent="VictoryModal/ModalPanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_summary_card")
+
+[node name="SummaryVBox" type="VBoxContainer" parent="VictoryModal/ModalPanel/VBox/SummaryCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Sum1" type="Label" parent="VictoryModal/ModalPanel/VBox/SummaryCard/SummaryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "✓ Règle 1 : Une gemme par couleur colorée"
+
+[node name="Sum2" type="Label" parent="VictoryModal/ModalPanel/VBox/SummaryCard/SummaryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "✓ Règle 2 : Une gemme par ligne & colonne"
+
+[node name="Sum3" type="Label" parent="VictoryModal/ModalPanel/VBox/SummaryCard/SummaryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "✓ Règle 3 : Aucun contact même en diagonale"
+
+[node name="Sum4" type="Label" parent="VictoryModal/ModalPanel/VBox/SummaryCard/SummaryVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.275, 0.843, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "✓ Déduction : Éliminer les cases au clic pour révéler la gemme"
+
+[node name="PlayNowBtn" type="Button" parent="VictoryModal/ModalPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play")
+text = "🚀 COMMENCER À JOUER"
+
+[node name="ReplayBtn" type="Button" parent="VictoryModal/ModalPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_replay")
+text = "🔄 Rejouer l'exemple guidé"
